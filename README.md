@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://greedval-us.github.io/RedCub/"><strong>Страница игры</strong></a> ·
   <a href="#правила">Правила</a> ·
   <a href="#четыре-режима">Режимы</a> ·
   <a href="#запуск-в-unity">Запуск в Unity</a> ·
@@ -23,7 +24,7 @@
   <a href="docs/screenshots/orders.png"><img src="docs/screenshots/orders.png" width="24%" alt="Заказы. Нужно собрать по две синие и жёлтые пары."></a>
 </p>
 
-Чтобы переключать режимы и разбирать ходы по снимкам, откройте [страницу проекта](docs/index.html) в браузере после клонирования репозитория.
+На [странице игры](https://greedval-us.github.io/RedCub/) можно переключать режимы и разбирать ходы по снимкам. Для просмотра без интернета откройте `docs/index.html` в локальной копии проекта.
 
 ## Правила
 
