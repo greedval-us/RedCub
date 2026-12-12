@@ -1,0 +1,16 @@
+{
+  "css": "https://fonts.googleapis.com/css2?family=Nunito:wght@400;900",
+  "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/OFL.txt",
+  "files": [
+    {
+      "file": "Nunito-400.ttf",
+      "url": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshRTM.ttf",
+      "sha256": "9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971"
+    },
+    {
+      "file": "Nunito-900.ttf",
+      "url": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDBImRTM.ttf",
+      "sha256": "9caa6d5464d4438c3092a05d47952099e208862cacd5f655acb64012a1a15e78"
+    }
+  ]
+}

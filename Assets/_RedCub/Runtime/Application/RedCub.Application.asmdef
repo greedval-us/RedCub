@@ -1,0 +1,1 @@
+{"name":"RedCub.Application","rootNamespace":"RedCub.Application","references":["RedCub.Domain"],"noEngineReferences":true}

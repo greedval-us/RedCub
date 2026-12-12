@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 732d2e9bd52607640a02ecb99f395a97, type: 3}
+  m_Name: EndlessTheme
+  m_EditorClassIdentifier: RedCub.Presentation::RedCub.Presentation.VisualTheme
+  body: {fileID: 11400000, guid: 1d10955da74f05b44a2fcda632e73336, type: 2}
+  display: {fileID: 11400000, guid: 81fa6e3817c425a44887d99aafc18565, type: 2}
+  sprites:
+  - id: back
+    sprite: {fileID: 21300000, guid: 2c22c1aa8ae375f4d9bd4e4b5aa84f53, type: 3}
+  - id: background
+    sprite: {fileID: 21300000, guid: 84bdfee980fb0a6488307a62c2ae6866, type: 3}
+  - id: book
+    sprite: {fileID: 21300000, guid: 31332041466ff5742b5343f1dee6e860, type: 3}
+  - id: cell
+    sprite: {fileID: 21300000, guid: ef8096a998854f4428705199a6957fe3, type: 3}
+  - id: chip
+    sprite: {fileID: 21300000, guid: 4aa3894b12f86874ea0cfbd11606ac95, type: 3}
+  - id: cue-0
+    sprite: {fileID: 21300000, guid: 2ea709ab63118fd4184d2279d246597c, type: 3}
+  - id: cue-1
+    sprite: {fileID: 21300000, guid: 12c5ba187a850454a997c6f6bbbd1c18, type: 3}
+  - id: cue-2
+    sprite: {fileID: 21300000, guid: 80f5c811d056bd04a9cc488afefc9ebc, type: 3}
+  - id: frame
+    sprite: {fileID: 21300000, guid: 51f94c4ad80421c45a5de071bbe666e7, type: 3}
+  - id: gear
+    sprite: {fileID: 21300000, guid: 63cf94aedf66c0c49bb2df4baa2fc31f, type: 3}
+  - id: info
+    sprite: {fileID: 21300000, guid: 96e930fa8b30b9346a94fd4bed93eabb, type: 3}
+  - id: leaf
+    sprite: {fileID: 21300000, guid: bc450fc7a86c4914ebf90ba73309ec2c, type: 3}
+  - id: panel
+    sprite: {fileID: 21300000, guid: 49e3ad0e0dae24f44865d89a8af82fd3, type: 3}
+  - id: pause
+    sprite: {fileID: 21300000, guid: fa3ce2ee5064ecb4c8947939f7ea923a, type: 3}
+  - id: play
+    sprite: {fileID: 21300000, guid: 308102088b86c0447b5ba7bc73a5e98b, type: 3}
+  - id: primary
+    sprite: {fileID: 21300000, guid: 54e2e4d51b70557498e287e3d75591b2, type: 3}
+  - id: red
+    sprite: {fileID: 21300000, guid: b879db649f69aa14894b692c81e8275c, type: 3}
+  - id: red-crack
+    sprite: {fileID: 21300000, guid: 0ea96f43efab0a24f94d2692004aaac2, type: 3}
+  - id: sound
+    sprite: {fileID: 21300000, guid: bdc2c1baa03b1d246a4e4f2b7071f315, type: 3}
+  - id: spectrum-ribbon
+    sprite: {fileID: 21300000, guid: 2f0facbd84dc3d748a2d2b32316eaae7, type: 3}
+  - id: star
+    sprite: {fileID: 21300000, guid: 917407b6d423acd449dce0fd9069fa2b, type: 3}
+  - id: tile-blue
+    sprite: {fileID: 21300000, guid: 47c8ab08bea2b9148a7cf5e91b470eca, type: 3}
+  - id: tile-purple
+    sprite: {fileID: 21300000, guid: 1c7b4ffcec909154cae1b0ed6a23fe18, type: 3}
+  - id: tile-yellow
+    sprite: {fileID: 21300000, guid: 10564200bbd57dc4fafd604b211ef63b, type: 3}
+  - id: trophy
+    sprite: {fileID: 21300000, guid: cf68f280bb70ecb46979c44c6f0ae3e2, type: 3}
+  - id: white
+    sprite: {fileID: 21300000, guid: 77c2266aa0fed2840b63cdea383fc0fe, type: 3}

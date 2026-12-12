@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="RedCub.Application" preserve="all" />
+  <assembly fullname="RedCub.Infrastructure" preserve="all" />
+  <assembly fullname="RedCub.Presentation" preserve="all" />
+</linker>

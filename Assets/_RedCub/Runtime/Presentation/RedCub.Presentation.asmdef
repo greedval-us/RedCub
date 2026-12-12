@@ -1,0 +1,1 @@
+{"name":"RedCub.Presentation","references":["RedCub.Domain","RedCub.Application","Unity.ugui","Unity.TextMeshPro","Unity.InputSystem"]}

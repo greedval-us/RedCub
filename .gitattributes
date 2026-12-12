@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+
+# Unity serializes empty YAML fields with a trailing space.
+*.asset  whitespace=-blank-at-eol
+*.meta   whitespace=-blank-at-eol
+*.prefab whitespace=-blank-at-eol
+*.unity  whitespace=-blank-at-eol
+*.mat    whitespace=-blank-at-eol
+*.spriteatlas whitespace=-blank-at-eol
+
+# Preserve upstream formatting in the bundled TextMesh Pro shaders and OFL.
+"Assets/TextMesh Pro/Shaders/**" -whitespace
+Assets/_RedCub/Fonts/OFL.txt whitespace=-blank-at-eol

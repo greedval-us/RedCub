@@ -1,0 +1,1 @@
+{"name":"RedCub.PlayModeTests","references":["RedCub.Domain","RedCub.Application","RedCub.Presentation","RedCub.Bootstrap","RedCub.Infrastructure","Unity.ugui","Unity.TextMeshPro","Unity.InputSystem"],"optionalUnityReferences":["TestAssemblies"]}

@@ -1,0 +1,1 @@
+{"name":"RedCub.Bootstrap","references":["RedCub.Domain","RedCub.Application","RedCub.Infrastructure","RedCub.Presentation"]}

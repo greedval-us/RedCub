@@ -1,0 +1,336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: RedCub Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: RedCub
+  m_TableCollectionNameGuidString: b14120e84ff0efe43b490650071dcb24
+  m_Entries:
+  - m_Id: 383811111084051
+    m_Key: home.pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084052
+    m_Key: action.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084053
+    m_Key: hint.setup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084054
+    m_Key: hint.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084055
+    m_Key: hint.blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084056
+    m_Key: direction.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084057
+    m_Key: direction.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084058
+    m_Key: direction.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084059
+    m_Key: direction.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3748651008
+    m_Key: feedback.combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24346096558090
+    m_Key: settings.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811006226432
+    m_Key: game.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695424
+    m_Key: action.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695425
+    m_Key: action.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695426
+    m_Key: action.another_run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695427
+    m_Key: action.modes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695428
+    m_Key: action.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695429
+    m_Key: action.home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695430
+    m_Key: action.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695431
+    m_Key: ui.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695432
+    m_Key: ui.best
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695433
+    m_Key: ui.next_tiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695434
+    m_Key: ui.series_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889728
+    m_Key: result.no_moves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889729
+    m_Key: confirm.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889730
+    m_Key: storage.incompatible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889731
+    m_Key: mode.flow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889732
+    m_Key: mode.flow.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889733
+    m_Key: mode.cascade.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889734
+    m_Key: mode.cascade.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889735
+    m_Key: mode.spectrum.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889736
+    m_Key: mode.spectrum.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889737
+    m_Key: mode.orders.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889738
+    m_Key: mode.orders.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889739
+    m_Key: action.records
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889740
+    m_Key: action.rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889741
+    m_Key: action.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889742
+    m_Key: action.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889743
+    m_Key: action.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889744
+    m_Key: ui.no_result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889745
+    m_Key: ui.next_multiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889746
+    m_Key: ui.best_move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889747
+    m_Key: ui.best_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889748
+    m_Key: ui.move_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889749
+    m_Key: ui.saved_run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889750
+    m_Key: ui.mode_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889751
+    m_Key: ui.new_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889752
+    m_Key: ui.order_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889753
+    m_Key: ui.orders_completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889754
+    m_Key: ui.phase_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889755
+    m_Key: ui.phase_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889756
+    m_Key: feedback.double_order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889757
+    m_Key: feedback.cascade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889758
+    m_Key: tutorial.swipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889759
+    m_Key: tutorial.pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889760
+    m_Key: tutorial.red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889761
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084032
+    m_Key: settings.reduced_motion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084033
+    m_Key: storage.recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084034
+    m_Key: title.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084035
+    m_Key: title.second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084036
+    m_Key: modes.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084037
+    m_Key: records.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084038
+    m_Key: order.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084039
+    m_Key: settings.system
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084040
+    m_Key: settings.sound.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084041
+    m_Key: settings.motion.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084042
+    m_Key: storage.error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084043
+    m_Key: feedback.order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084044
+    m_Key: rules.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084045
+    m_Key: rules.pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084046
+    m_Key: rules.red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084047
+    m_Key: tutorial.flow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084048
+    m_Key: tutorial.cascade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084049
+    m_Key: tutorial.spectrum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084050
+    m_Key: tutorial.orders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25828621955358720
+    m_Key: action.privacy_policy
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7048760622012432486
+  references:
+    version: 2
+    RefIds:
+    - rid: 7048760622012432486
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1789981055902

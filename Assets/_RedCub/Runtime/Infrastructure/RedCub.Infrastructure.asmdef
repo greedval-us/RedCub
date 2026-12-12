@@ -1,0 +1,9 @@
+{
+  "name": "RedCub.Infrastructure",
+  "references": [
+    "RedCub.Domain",
+    "RedCub.Application",
+    "Unity.Localization",
+    "Unity.Newtonsoft.Json"
+  ]
+}

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6399801bcf6fcc248859ca8a9e3e6aeb, type: 3}
+  m_Name: LocalizationResources
+  m_EditorClassIdentifier: RedCub.Infrastructure::RedCub.Infrastructure.LocalizationResources
+  russian: {fileID: 11400000, guid: 040f61c646e277a41827c4734e62a26f, type: 2}
+  english: {fileID: 11400000, guid: 20c0f402beb669f4a86a0536157137d0, type: 2}
+  russianLocale: {fileID: 11400000, guid: 0ab20138b47fcd04ea1711f97150a892, type: 2}
+  englishLocale: {fileID: 11400000, guid: 9f003294742d9e04cbc0951925fe8a63, type: 2}

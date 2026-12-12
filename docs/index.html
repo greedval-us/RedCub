@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedCub — цветовая головоломка для Android</title>
+  <meta name="description" content="Собирайте пары на поле 5 × 5. Посмотрите четыре режима RedCub, разберите первый ход и запустите игру в Unity.">
+  <meta name="theme-color" content="#fff8e9">
+  <style>
+    :root {
+      --ink: #132e55;
+      --paper: #fff8e9;
+      --blue: #0567c7;
+      --sun: #ffce45;
+      --purple: #8732d8;
+      --red: #ec4236;
+      font: 18px/1.5 "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, fieldset, legend { margin: 0; padding: 0 }
+    body { max-width: 1260px; margin: auto; padding: 0 clamp(22px, 6vw, 88px) }
+    button, a { font: inherit; font-weight: 700; color: inherit; cursor: pointer }
+    button { border: 0; padding: 0; background: none }
+    a { text-underline-offset: .2em }
+    :focus-visible, input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 5px }
+    header, nav, .brand, .author { display: flex; align-items: center }
+    header { justify-content: space-between; padding: 32px 0 }
+    .brand, h1, h2, .tile { font-family: "Segoe UI Black", "Arial Black", system-ui, sans-serif; font-weight: 900 }
+    .brand { gap: 13px; font-size: 1.65rem; line-height: 1; letter-spacing: -.025em }
+    nav { gap: clamp(18px, 3.2vw, 52px); font-size: .89rem }
+    nav :is(a,button):hover { color: var(--blue) }
+    .author { gap: 9px; text-decoration: none }
+    .author svg { width: 1.35em; fill: currentColor }
+    main {
+      display: grid; grid-template-columns: 55% 45%; align-items: center;
+      min-height: calc(100svh - 108px); padding: 36px 0 80px;
+    }
+    h1 { font-size: clamp(2.75rem, 5.8vw, 4.6rem); letter-spacing: -.025em; line-height: 1.05 }
+    .intro { margin-top: 1.45rem; max-width: 26em; font-size: clamp(1rem, 1.6vw, 1.18rem) }
+    .intro strong { white-space: nowrap }
+    fieldset { border: 0; min-width: 0; margin: 2rem 0 1.25rem }
+    legend { font-weight: 750; padding-bottom: .75rem }
+    .modes { display: flex; gap: 10px; flex-wrap: wrap }
+    label { position: relative; cursor: pointer; font-size: clamp(.84rem, 1.32vw, .95rem); font-weight: 750 }
+    input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    label span {
+      display: block; text-align: center; padding: .65em 1.05em;
+      border: 1px solid #f0dbb3; border-radius: 15px; background: #fffdf5;
+      box-shadow: 0 3px 0 #dfc395, 0 5px 6px #75430817;
+    }
+    label:hover span { border-color: currentColor }
+    input:checked + span {
+      color: white; border-color: #095db4; background: var(--blue);
+      box-shadow: inset 0 2px #52b6ff, 0 3px #103b81, 0 6px 12px #24499226;
+    }
+    .tip { max-width: 26em; min-height: 4.5em; color: #38516e }
+    .stage { position: relative; display: grid; place-items: center; isolation: isolate }
+    .stage::before {
+      content: ""; position: absolute; z-index: -1; width: 108%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(#e49523 1.3px, transparent 1.6px) center/18px 18px, var(--sun);
+    }
+    .screen {
+      width: clamp(245px, min(26vw, 39svh), 350px); display: block; position: relative;
+      border: 8px solid var(--ink); border-radius: 11% / 6.4%;
+      box-shadow: 0 7px 0 #091f40, 0 24px 34px #86430040;
+      background: var(--paper); aspect-ratio: 360 / 640; box-sizing: content-box;
+    }
+    /* The four corner studs and split seam distinguish an obstacle from a number. */
+    .tile {
+      --face: #149dff; --rim: #0053c8; --edge: #073887;
+      display: inline-grid; place-items: center; position: relative;
+      width: 1.72em; aspect-ratio: 1; border-radius: 23%; line-height: 1;
+      color: white; background: linear-gradient(160deg, var(--face) 30%, var(--rim));
+      border: .055em solid var(--rim); text-shadow: 0 .055em var(--rim);
+      box-shadow: inset .03em .08em .03em #ffffffac, inset -.03em -.08em .06em var(--rim),
+                  0 .09em 0 var(--edge), 0 .15em .22em #4b280735;
+    }
+    .block {
+      --face: var(--red); --rim: #c12625; --edge: #781e24;
+      font-size: .76em; transform: rotate(-10deg); border-radius: 21%;
+    }
+    .block::before {
+      content: ""; position: absolute; inset: .13em;
+      --stud: radial-gradient(circle, #fff 12%, #b9bbc5 38%, #6c3041 48%, transparent 56%);
+      background: var(--stud) top left, var(--stud) top right, var(--stud) bottom left, var(--stud) bottom right;
+      background-size: .32em .32em;
+      background-repeat: no-repeat;
+    }
+    .block::after {
+      content: ""; position: absolute; inset: 0; background: #681b2b;
+      clip-path: polygon(55% 0, 63% 0, 46% 35%, 61% 57%, 43% 100%, 37% 100%, 51% 58%, 37% 36%);
+    }
+    .float { position: absolute; font-size: clamp(2rem, 3.7vw, 3.1rem); user-select: none }
+    .one { left: 0; top: 10%; transform: rotate(-16deg) }
+    .two {
+      --face: #ffdb28; --rim: #efa000; --edge: #af5b07;
+      color: #633607; right: -2%; bottom: 12%; transform: rotate(15deg);
+    }
+    .star { width: 8%; aspect-ratio: 1; position: absolute; right: 2%; top: 2%; background: var(--purple);
+      clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%) }
+    .star:last-child { top: auto; bottom: 0; left: 6%; width: 6%; background: var(--red) }
+    dialog {
+      width: min(510px, 92vw); background: var(--paper); color: inherit; padding: clamp(22px, 4vw, 40px);
+      border: 0; border-radius: 26px; box-shadow: 0 6px #dfc395, 0 24px 60px #051a4059;
+    }
+    dialog::backdrop { background: #142a49a6 }
+    h2 { font-size: 1.65rem; letter-spacing: -.02em; line-height: 1.2; padding-right: 30px }
+    dialog p, li { margin-top: 1em }
+    dialog button { position: absolute; right: 14px; top: 14px; border-radius: 50%; width: 42px; height: 42px; font-size: 1.5rem }
+    dialog button:hover { background: #ffedc7 }
+    ol { padding-left: 1.25em }
+    li::marker { font-weight: 800; color: var(--blue) }
+    code { font-size: .9em; overflow-wrap: anywhere }
+    .pair { display: grid; grid-template-columns: auto 1fr; gap: 1em; align-items: center; margin-top: 1.3em }
+    .pair b { white-space: nowrap }
+    .pair .tile { margin: 0 .2em }
+    @media (max-width: 950px) {
+      .modes { display: grid; grid-template-columns: 1fr 1fr; max-width: 340px; gap: 12px }
+      .intro, .tip { max-width: 90% }
+      .stage::before { width: 116% }
+      .one { left: -7% }
+      .two { right: -7% }
+      .star { top: -7% }
+      .star:last-child { bottom: -7% }
+    }
+    @media (max-width: 740px) {
+      body { max-width: 520px }
+      header { padding: 22px 0 }
+      .brand { font-size: 1.24rem; gap: 8px }
+      nav { gap: 16px; font-size: .8rem }
+      .author span { display: none }
+      main { display: flex; flex-direction: column; min-height: 0; padding: 20px 0 50px; text-align: center }
+      h1 { font-size: clamp(2.15rem, 10.4vw, 3rem) }
+      .intro, .tip { margin: 1rem auto 0; max-width: 100%; font-size: .94rem }
+      fieldset { margin: 1.25rem 0 0 }
+      legend { margin: auto; font-size: .92rem }
+      .modes { margin: auto; grid-template-columns: repeat(4,1fr); gap: 6px; max-width: 100% }
+      label { font-size: clamp(.72rem, 3.55vw, .88rem) }
+      label span { padding: .7em .25em; border-radius: 11px }
+      .stage { width: 92%; margin-top: 1.6rem }
+      .screen { width: min(76%, 285px); border-width: 6px }
+      .float { font-size: 1.72rem }
+      .one { left: -4% }
+      .two { right: -4% }
+      .star { top: 0; right: 0 }
+      .star:last-child { bottom: 0; left: 0 }
+    }
+    @media (max-width: 380px) {
+      body { padding: 0 14px }
+      nav { gap: 11px; font-size: .72rem }
+      .in-unity { display: none }
+      .brand { font-size: 1.1rem }
+      .one { left: -6%; top: 2% }
+      .two { right: -6%; bottom: 4% }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="tile block" aria-hidden="true"></span>RedCub</div>
+    <nav aria-label="О проекте">
+      <button type="button" data-open="rules">Правила</button>
+      <button type="button" data-open="start">Запуск<span class="in-unity"> в Unity</span></button>
+      <a class="author" href="https://github.com/greedval-us" aria-label="greedval-us на GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.3-.2-.3-.6-1.5.1-3.2 0 0 1-.4 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2a4.8 4.8 0 0 1 1.3 3.3c0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0Z"/></svg>
+        <span>greedval-us</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>Цветовая<br>головоломка</h1>
+      <p class="intro">Один свайп сдвигает всё поле <strong>5 × 5</strong>. Соединяйте <strong>1 и 2</strong> одного цвета, чтобы набирать очки и освобождать место для новых плиток.</p>
+      <fieldset>
+        <legend>Выберите режим</legend>
+        <div class="modes">
+          <label><input name="mode" type="radio" value="flow" checked><span>Поток</span></label>
+          <label><input name="mode" type="radio" value="cascade"><span>Каскад</span></label>
+          <label><input name="mode" type="radio" value="spectrum"><span>Спектр</span></label>
+          <label><input name="mode" type="radio" value="orders"><span>Заказы</span></label>
+        </div>
+      </fieldset>
+      <p class="tip" aria-live="polite">Свайп влево уберёт синюю пару в третьем ряду и принесёт 100 очков. Собирайте пары ход за ходом, чтобы поднять множитель до ×5.</p>
+    </section>
+    <div class="stage">
+      <img class="screen" src="screenshots/flow.png" alt="Поток. В третьем ряду рядом стоят синие 1 и 2.">
+      <span class="tile float one" aria-hidden="true">1</span>
+      <span class="tile float two" aria-hidden="true">2</span>
+      <i class="star"></i><i class="star"></i>
+    </div>
+  </main>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form method="dialog"><button aria-label="Закрыть">×</button></form>
+    <h2 id="rules-title">Правила игры</h2>
+    <p>Сдвиньте поле вверх, вниз, влево или вправо. Плитки одного цвета соединяются один раз за ход.</p>
+    <div class="pair"><b><span class="tile">1</span> + <span class="tile">1</span></b>Получится двойка.</div>
+    <div class="pair"><b><span class="tile">1</span> + <span class="tile">2</span></b>Пара исчезнет и принесёт очки.</div>
+    <div class="pair"><b><span class="tile">2</span> + <span class="tile">2</span></b>Появится красный блок. Разрушить его можно в «Каскаде».</div>
+    <p>Следите за очередью вверху экрана. Если поле больше нельзя сдвинуть, партия закончится.</p>
+  </dialog>
+  <dialog id="start" aria-labelledby="start-title">
+    <form method="dialog"><button aria-label="Закрыть">×</button></form>
+    <h2 id="start-title">Запуск в Unity</h2>
+    <ol>
+      <li>Установите Unity <strong>6000.5.5f1</strong> с модулем Android Build Support.</li>
+      <li>Откройте папку проекта через Unity Hub и дождитесь импорта ресурсов.</li>
+      <li>Откройте сцену <code>Assets/<wbr>_RedCub/<wbr>Scenes/<wbr>RedCubProduction.unity</code> и нажмите <strong>Play</strong>.</li>
+    </ol>
+    <p>В редакторе используйте мышь или стрелки. Нажмите Esc для паузы. На Android проводите пальцем по полю.</p>
+  </dialog>
+  <script>
+    const tip = document.querySelector('.tip');
+    const screenImage = document.querySelector('.screen');
+    const modes = {
+      flow: [tip.textContent, screenImage.alt],
+      cascade: [
+        'У двух верхних блоков уже есть трещины. Ещё одно попадание разрушит блок и заденет соседние. Собирайте пары рядом с ними, чтобы запустить цепную реакцию.',
+        'Каскад. Четыре красных блока в центре, два из них с трещинами.'
+      ],
+      spectrum: [
+        'При пересечении линии плитка меняет цвет. Сейчас синяя станет жёлтой, а на следующем ходу — фиолетовой. Обе подсказки видны над полем.',
+        'Спектр. Линия перед последним столбцом и два порядка смены цвета.'
+      ],
+      orders: [
+        'Соберите две синие и две жёлтые пары. За каждый заказ вы получите 400 очков. Завершите оба за один ход и получите ещё 400.',
+        'Заказы. Счётчики синих и жёлтых пар над полем.'
+      ]
+    };
+    function showMode() {
+      const mode = document.querySelector('input:checked').value;
+      screenImage.src = 'screenshots/' + mode + '.png';
+      [tip.textContent, screenImage.alt] = modes[mode];
+    }
+    document.querySelector('.modes').addEventListener('change', showMode);
+    window.addEventListener('pageshow', showMode);
+    for (const button of document.querySelectorAll('[data-open]')) {
+      button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+    }
+  </script>
+</body>
+</html>
