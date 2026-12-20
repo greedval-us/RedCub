@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: RedCub.Infrastructure::RedCub.Infrastructure.LocalizationResources
   russian: {fileID: 11400000, guid: 040f61c646e277a41827c4734e62a26f, type: 2}
   english: {fileID: 11400000, guid: 20c0f402beb669f4a86a0536157137d0, type: 2}
+  spanish: {fileID: 11400000, guid: 8ec241763010577485644f992b2eda13, type: 2}
+  portuguese: {fileID: 11400000, guid: c04eca12f2fe58ca87a336253b6a3ee1, type: 2}
   russianLocale: {fileID: 11400000, guid: 0ab20138b47fcd04ea1711f97150a892, type: 2}
   englishLocale: {fileID: 11400000, guid: 9f003294742d9e04cbc0951925fe8a63, type: 2}

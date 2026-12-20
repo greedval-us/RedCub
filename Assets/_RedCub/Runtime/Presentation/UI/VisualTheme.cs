@@ -13,6 +13,6 @@ namespace RedCub.Presentation
         public Color NumberInk(int color) => color == 1 ? new Color32(76, 48, 9, 255) : Color.white;
         public Color CueInk(int color) => color == 1 ? new Color32(120, 66, 8, 255) : Color.white;
         public Color Ink=>new Color32(13,49,92,255);
-        public Color Muted=>new Color32(63,98,135,255);
+        public Color Muted=>new Color32(45,78,113,255);
     }
 }

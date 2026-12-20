@@ -19,6 +19,7 @@ namespace RedCub.Application
         public int schema=4;public string rules=FreeModes.Rules,mode,runId,rngVersion="xorshift32-three-streams-v1";
         public int spectrumBoundary=2;public int seed,nextId=1,arrivalProfile;public bool finished,reverse,debug;
         public long score,moves,streak,bestPairs,bestStreak,bestRed,totalOrders;
+        public long cloudTime;
         public uint bagRng,cellRng,orderRng;
         public List<int> bag=new List<int>(),queue=new List<int>(),orderDeck=new List<int>();
         public List<TileSnapshot> tiles=new List<TileSnapshot>();public List<OrderSnapshot> orders=new List<OrderSnapshot>();
@@ -45,7 +46,7 @@ namespace RedCub.Application
         public static GameSession Start(string mode,int seed,bool debug=false)
         {
             if(!FreeModes.Contains(mode))throw new ArgumentException("Unsupported mode.");
-            var game=new GameSession();var s=new RunSnapshot{mode=mode,seed=seed,runId=Guid.NewGuid().ToString("N"),debug=debug,arrivalProfile=2};
+            var game=new GameSession();var s=new RunSnapshot{mode=mode,seed=seed,cloudTime=DateTime.UtcNow.Ticks,runId=Guid.NewGuid().ToString("N"),debug=debug,arrivalProfile=2};
             if(mode==FreeModes.Spectrum){uint geometry=Seed(seed,0x27d4eb2d);s.spectrumBoundary=1+Next(ref geometry,4);}
             s.bagRng=Seed(seed,0x9e3779b9);s.cellRng=Seed(seed,0x85ebca6b);s.orderRng=Seed(seed,0xc2b2ae35);game.state=s;
             game.Board = new BoardState();
@@ -255,7 +256,7 @@ namespace RedCub.Application
         }
         private static RunSnapshot Copy(RunSnapshot s)
         {
-            var c=new RunSnapshot{schema=s.schema,rules=s.rules,mode=s.mode,runId=s.runId,rngVersion=s.rngVersion,seed=s.seed,nextId=s.nextId,finished=s.finished,reverse=s.reverse,debug=s.debug,score=s.score,moves=s.moves,streak=s.streak,bestPairs=s.bestPairs,bestStreak=s.bestStreak,bestRed=s.bestRed,totalOrders=s.totalOrders,bagRng=s.bagRng,cellRng=s.cellRng,orderRng=s.orderRng,bag=new List<int>(s.bag),queue=new List<int>(s.queue),orderDeck=new List<int>(s.orderDeck)};
+            var c=new RunSnapshot{cloudTime=s.cloudTime,schema=s.schema,rules=s.rules,mode=s.mode,runId=s.runId,rngVersion=s.rngVersion,seed=s.seed,nextId=s.nextId,finished=s.finished,reverse=s.reverse,debug=s.debug,score=s.score,moves=s.moves,streak=s.streak,bestPairs=s.bestPairs,bestStreak=s.bestStreak,bestRed=s.bestRed,totalOrders=s.totalOrders,bagRng=s.bagRng,cellRng=s.cellRng,orderRng=s.orderRng,bag=new List<int>(s.bag),queue=new List<int>(s.queue),orderDeck=new List<int>(s.orderDeck)};
             c.spectrumBoundary=s.spectrumBoundary;c.arrivalProfile=s.arrivalProfile;foreach(var t in s.tiles)c.tiles.Add(new TileSnapshot{id=t.id,x=t.x,y=t.y,color=t.color,number=t.number,damage=t.damage,red=t.red});foreach(var o in s.orders)c.orders.Add(new OrderSnapshot{color=o.color,progress=o.progress});return c;
         }
     }

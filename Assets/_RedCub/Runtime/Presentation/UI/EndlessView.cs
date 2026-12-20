@@ -36,6 +36,7 @@ namespace RedCub.Presentation
             input=GetComponent<SwipeInput>();if(input==null)input=gameObject.AddComponent<SwipeInput>();input.Initialize(()=>AcceptsSwipes,Move,Back,.032f);
             feedback=GetComponent<GameFeedback>();if(feedback==null)feedback=gameObject.AddComponent<GameFeedback>();feedback.Initialize(options);
             route="home";Rebuild();
+            SyncRecords();
         }
         public void EditorPreview(ITextCatalog catalog){text=catalog;route="home";Rebuild();}
         public string T(string key,object args=null)=>text.Text(key,args);
@@ -50,6 +51,59 @@ namespace RedCub.Presentation
                 return Screen.safeArea;
             }
         }
+        private static void SendRecords(int screen, int mask, long[] scores, string message)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using var player = new UnityEngine.AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using var activity = player.GetStatic<UnityEngine.AndroidJavaObject>("currentActivity");
+                using var bridge = new UnityEngine.AndroidJavaClass("com.asteriagroup.play.GameApplication");
+                bridge.CallStatic("records", activity, screen, mask, scores, message);
+            }
+            catch (System.Exception e)
+            {
+                UnityEngine.Debug.LogWarning("Play Games unavailable: " + e.GetType().Name);
+            }
+#endif
+        }
+
+        private float nextReport;
+        private string Local(string ru,string en,string es,string pt)
+        {
+            switch (text.Culture.TwoLetterISOLanguageName)
+            {
+                case "ru":return ru;
+                case "es":return es;
+                case "pt":return pt;
+                default:return en;
+            }
+        }
+
+        private void SyncRecords(int screen = 0)
+        {
+            if (runs == null) return;
+            var modes = new[] { FreeModes.Flow, FreeModes.Cascade, FreeModes.Spectrum, FreeModes.Orders };
+            var scores = new long[modes.Length];
+            int mask = 0;
+            bool all = true;
+            for (int i = 0; i < modes.Length; i++)
+            {
+                var record = runs.Record(modes[i]);
+                all &= record.hasResult;
+                scores[i] = record.score;
+                if (record.bestPairs > 0) mask |= 1;
+                if (modes[i] == FreeModes.Flow && record.bestStreak >= 4) mask |= 2;
+                if (modes[i] == FreeModes.Cascade && record.bestRed > 0) mask |= 4;
+                if (record.score >= 10000) mask |= 16;
+            }
+            if (all) mask |= 8;
+            SendRecords(screen, mask, scores, Local("Google Play Игры недоступны. Рекорды сохранены на устройстве.",
+                "Play Games unavailable. Your records are saved on this device.",
+                "Play Juegos no disponible. Récords guardados en el dispositivo.",
+                "Play Games indisponível. Recordes salvos no dispositivo."));
+        }
+
         private void Update()
         {
             if(suspended)return;
@@ -119,8 +173,18 @@ namespace RedCub.Presentation
             }
             if(confirmMode!=null)DrawConfirmation();Canvas.ForceUpdateCanvases();
         }
+        public event Action CloudCheckpoint;
+        public bool CanRestoreCloud => !suspended && confirmMode == null &&
+            (route == "home" || route == "modes" || route == "records");
+        public void RefreshCloud()
+        {
+            SyncRecords();
+            if (CanRestoreCloud) Rebuild();
+        }
+
         public void Navigate(string destination)
         {
+            if (route == "game" || destination == "records") SyncRecords();
             if (ads?.IsBusy==true) return;
             if(destination!="home"&&destination!="modes"&&destination!="records"&&destination!="game"&&destination!="pause"&&destination!="result"&&destination!="settings"&&destination!="rules")throw new ArgumentException("Unsupported route.");
             if((destination=="game"||destination=="pause"||destination=="result")&&runs?.Session==null)return;
@@ -128,6 +192,7 @@ namespace RedCub.Presentation
             if(destination=="settings")returnRoute=route=="pause"?"pause":"home";
             if(destination=="rules")rulesOrigin=route=="home"?"home":"settings";
             route=destination;confirmMode=null;Rebuild();
+            if (CanRestoreCloud) CloudCheckpoint?.Invoke();
         }
         public void StartMode(string mode,bool replace=false)
         {
@@ -159,6 +224,11 @@ namespace RedCub.Presentation
                 var turn=runs.Swipe(direction);
                 suggestion=null;
                 if(!turn.Changed){noticeKey="hint.blocked";RefreshHud();return;}
+                if (runs.Session.Finished || Time.unscaledTime >= nextReport)
+                {
+                    nextReport = Time.unscaledTime + 15f;
+                    SyncRecords();
+                }
                 noticeKey=null;lastTurn=turn;newRecord=runs.Session.Score>best;
                 if(!options.HasSeen("red"))
                 {
@@ -173,7 +243,7 @@ namespace RedCub.Presentation
         }
         private void FinishTurn()
         {
-            if(runs.Session.Finished){route="result";Rebuild();return;}
+            if(runs.Session.Finished){route="result";Rebuild();CloudCheckpoint?.Invoke();return;}
             RefreshHud();
             var next=bufferedSwipe;
             bufferedSwipe=null;

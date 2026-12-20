@@ -10,7 +10,7 @@ namespace RedCub.Infrastructure
     [CreateAssetMenu(menuName="RedCub/Localization Resources")]
     public sealed class LocalizationResources : ScriptableObject
     {
-        public StringTable russian, english;
+        public StringTable russian, english, spanish, portuguese;
         public Locale russianLocale, englishLocale;
         public ITextCatalog CreateCatalog(string preferenceKey="redcub.settings.language") => new UnityTextCatalog(this, preferenceKey);
     }
@@ -35,6 +35,11 @@ namespace RedCub.Infrastructure
         }
         private void Resolve()
         {
+            var system=UnityEngine.Application.systemLanguage;
+            if(resources.spanish && (Choice==LanguageChoice.Spanish || Choice==LanguageChoice.System && system==SystemLanguage.Spanish))
+            { table=resources.spanish;Culture=CultureInfo.GetCultureInfo("es-ES");return; }
+            if(resources.portuguese && (Choice==LanguageChoice.Portuguese || Choice==LanguageChoice.System && system==SystemLanguage.Portuguese))
+            { table=resources.portuguese;Culture=CultureInfo.GetCultureInfo("pt-BR");return; }
             bool ru=Choice==LanguageChoice.Russian || (Choice==LanguageChoice.System && UnityEngine.Application.systemLanguage==SystemLanguage.Russian);
             table=ru?resources.russian:resources.english;Culture=CultureInfo.GetCultureInfo(ru?"ru-RU":"en-US");
         }

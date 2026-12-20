@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace RedCub.Application
 {
-    public enum LanguageChoice { System, Russian, English }
+    public enum LanguageChoice { System, Russian, English, Spanish, Portuguese }
     public interface ITextCatalog
     {
         event Action Changed;

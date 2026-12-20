@@ -150,6 +150,115 @@ namespace RedCub.Infrastructure
         }
         public void BackupBeforeReplacement(string mode)
         {if(!slots.TryGetValue(mode,out var file))throw new ArgumentException("Unsupported mode.");lock(foreground){writes.Flush();BackupFile(file.PathName,"replaced-"+mode);}}
+        [Serializable] private sealed class CloudSave
+        {
+            public int version;
+            public RecordsData stats;
+            public List<RunSnapshot> runs;
+        }
+
+        private static CloudSave DecodeCloud(string json)
+        {
+            if (string.IsNullOrEmpty(json)) return null;
+            var data = JsonConvert.DeserializeObject<CloudSave>(json, new JsonSerializerSettings {
+                TypeNameHandling = TypeNameHandling.None, MissingMemberHandling = MissingMemberHandling.Error,
+                MaxDepth = 32, MetadataPropertyHandling = MetadataPropertyHandling.Ignore
+            });
+            if (data == null || data.version != 1 || data.runs == null || data.runs.Count > 4)
+                throw new InvalidDataException("Unknown cloud format");
+            ValidateRecords(data.stats);
+            var seen = new HashSet<string>();
+            foreach (var run in data.runs)
+            {
+                if (run == null || run.debug || !FreeModes.Contains(run.mode) || !seen.Add(run.mode)
+                    || run.cloudTime < 0 || run.cloudTime > DateTime.MaxValue.Ticks)
+                    throw new InvalidDataException("Invalid saved mode");
+                GameSession.Restore(run);
+            }
+            return data;
+        }
+
+        private static void CombineStats(RecordsData target, RecordsData other)
+        {
+            foreach (var r in other.modes)
+            {
+                var t = Find(target,r.mode);
+                t.hasResult |= r.hasResult;
+                t.score = Math.Max(t.score,r.score);
+                t.bestPairs = Math.Max(t.bestPairs,r.bestPairs);
+                t.bestStreak = Math.Max(t.bestStreak,r.bestStreak);
+                t.bestRed = Math.Max(t.bestRed,r.bestRed);
+                t.totalOrders = Math.Max(t.totalOrders,r.totalOrders);
+                t.longestMoves = Math.Max(t.longestMoves,r.longestMoves);
+                t.finishedRuns = Math.Max(t.finishedRuns,r.finishedRuns);
+            }
+            var ids = new HashSet<string>(target.completedRunIds);
+            foreach (string id in other.completedRunIds)
+                if (ids.Add(id)) target.completedRunIds.Add(id);
+            target.completedRunIds.Sort(StringComparer.Ordinal);
+        }
+
+        private static RunSnapshot Prefer(RunSnapshot a, RunSnapshot b)
+        {
+            if (a == null) return b;
+            if (b == null) return a;
+            if (a.runId == b.runId)
+            {
+                if (a.moves != b.moves) return a.moves > b.moves ? a : b;
+                if (a.score != b.score) return a.score > b.score ? a : b;
+            }
+            else if ((a.moves == 0) != (b.moves == 0) && !a.finished && !b.finished)
+                return a.moves > 0 ? a : b;
+            if (a.cloudTime != b.cloudTime) return a.cloudTime > b.cloudTime ? a : b;
+            return string.CompareOrdinal(JsonConvert.SerializeObject(a),JsonConvert.SerializeObject(b)) >= 0 ? a : b;
+        }
+
+        public string MergeCloud(string left, string right, bool allowRestore, out bool restored)
+        {
+            restored = false;
+            var incoming = new[] { DecodeCloud(left), DecodeCloud(right) };
+            lock (foreground)
+            {
+                writes.Flush();
+                var output = new CloudSave { version=1, stats=new RecordsData(), runs=new List<RunSnapshot>() };
+                foreach (var mode in FreeModes.All) output.stats.modes.Add(CopyRecord(Find(records,mode)));
+                CombineStats(output.stats,records);
+                foreach (var cloud in incoming) if (cloud != null) CombineStats(output.stats,cloud.stats);
+                var imports = new List<RunSnapshot>();
+                foreach (var mode in FreeModes.All)
+                {
+                    var state = slots[mode].Load(out var local);
+                    if (state != SaveLoadResult.None && state != SaveLoadResult.Loaded && state != SaveLoadResult.Recovered)
+                        throw new IOException("Local slot requires recovery");
+                    var chosen = local;
+                    foreach (var cloud in incoming)
+                        if (cloud != null) chosen = Prefer(chosen, cloud.runs.Find(r => r.mode == mode));
+                    if (chosen == null) continue;
+                    output.runs.Add(chosen);
+                    MergeInto(output.stats,chosen);
+                    if (chosen != local && JsonConvert.SerializeObject(chosen) != JsonConvert.SerializeObject(local))
+                        imports.Add(chosen);
+                }
+                string json = JsonConvert.SerializeObject(output);
+                if (Encoding.UTF8.GetByteCount(json) > 1024*1024) throw new InvalidDataException("Cloud size limit");
+                if (JsonConvert.SerializeObject(records) != JsonConvert.SerializeObject(output.stats))
+                {
+                    recordFile.Save(output.stats);
+                    records = output.stats;
+                    CombineStats(visibleRecords,records);
+                    restored = true;
+                }
+                // Never replace the board underneath an active player.
+                if (allowRestore) foreach (var run in imports)
+                {
+                    BackupFile(slots[run.mode].PathName,"before-cloud-"+run.mode);
+                    slots[run.mode].Save(run);
+                    restored = true;
+                }
+                return json;
+            }
+        }
+
         private void BackupLegacy()
         {
             foreach(string name in new[]{"session.json","free-session.json","challenge-session.json"})

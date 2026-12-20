@@ -59,8 +59,19 @@ namespace RedCub.Presentation
         }
         private void DrawRecords()
         {
-            Header(T("action.records"));Text(content,T("records.subtitle"),new Rect(22,78,width-44,36),16,false,TextAlignmentOptions.Center);
-            float row=164;var scroll=Scroll(122,18,4*(row+12)+8);float w=width-28;
+            Header(T("action.records"));
+#if UNITY_ANDROID
+            float half = (width - 40) / 2;
+            Button(content,"PlayAchievements",Local("Достижения","Achievements","Logros","Conquistas"),
+                new Rect(14,78,half,52),()=>SyncRecords(1));
+            Button(content,"PlayLeaderboards",Local("Лидеры","Leaderboards","Clasificación","Ranking"),
+                new Rect(26+half,78,half,52),()=>SyncRecords(2));
+            const int top = 142;
+#else
+            Text(content,T("records.subtitle"),new Rect(22,78,width-44,36),16,false,TextAlignmentOptions.Center);
+            const int top = 122;
+#endif
+            float row=164;var scroll=Scroll(top,18,4*(row+12)+8);float w=width-28;
             for(int i=0;i<4;i++)
             {
                 string mode=FreeModes.All[i];var r=runs.Record(mode);var panel=Panel(scroll,new Rect(6,4+i*(row+12),w,row));ModeArt(panel.rectTransform,mode,new Rect(12,26,86,86));
@@ -103,13 +114,20 @@ namespace RedCub.Presentation
         }
         private void DrawSettings()
         {
-            Header(T("action.settings"));var scroll=Scroll(100,20,595);float w=width-28;
-            var language=Panel(scroll,new Rect(6,5,w,162));Text(language.rectTransform,T("settings.language"),new Rect(16,10,w-32,30),23,true);
-            for(int i=0;i<3;i++){var choice=(LanguageChoice)i;string name=i==0?T("settings.system"):i==1?"Русский":"English";Button(language.rectTransform,"Language "+choice,name,new Rect(16+i*(w-24)/3,58,(w-48)/3,65),()=>text.Select(choice),text.Choice==choice);}
-            SettingToggle(scroll,T("settings.sound"),T("settings.sound.description"),187,options.Sound,()=>{options.Sound=!options.Sound;feedback.Preview();Rebuild();},"sound");
-            SettingToggle(scroll,T("settings.reduced_motion"),T("settings.motion.description"),289,options.ReducedMotion,()=>{options.ReducedMotion=!options.ReducedMotion;Rebuild();},null);
-            Button(scroll,"Rules",T("action.rules"),new Rect(6,403,w,76),()=>Navigate("rules"),icon:"book");
-            Button(scroll, "Privacy policy", T("action.privacy_policy"), new Rect(6, 493, w, 76),
+            Header(T("action.settings"));var scroll=Scroll(100,20,647);float w=width-28;
+            var language=Panel(scroll,new Rect(6,5,w,206));Text(language.rectTransform,T("settings.language"),new Rect(16,10,w-32,30),23,true);
+            string[] languages={T("settings.system"),"Русский","English","Español","Português"};
+            for(int i=0;i<languages.Length;i++)
+            {
+                var choice=(LanguageChoice)i;
+                float cell=(w-24)/(i<3?3:2);
+                Button(language.rectTransform,"Language "+choice,languages[i],
+                    new Rect(16+(i<3?i:i-3)*cell,i<3?52:124,cell-8,63),()=>text.Select(choice),text.Choice==choice);
+            }
+            SettingToggle(scroll,T("settings.sound"),T("settings.sound.description"),237,options.Sound,()=>{options.Sound=!options.Sound;feedback.Preview();Rebuild();},"sound");
+            SettingToggle(scroll,T("settings.reduced_motion"),T("settings.motion.description"),339,options.ReducedMotion,()=>{options.ReducedMotion=!options.ReducedMotion;Rebuild();},null);
+            Button(scroll,"Rules",T("action.rules"),new Rect(6,439,w,68),()=>Navigate("rules"),icon:"book");
+            Button(scroll, "Privacy policy", T("action.privacy_policy"), new Rect(6, 521, w, 68),
                 () => UnityEngine.Application.OpenURL("https://sites.google.com/view/asteria-colorpuzzle-privacy"));
         }
         private void SettingToggle(Transform parent,string title,string description,float top,bool on,Action change,string icon)

@@ -1,0 +1,183 @@
+package com.asteriagroup.play;
+
+import android.app.Application;
+import com.google.android.gms.games.SnapshotsClient;
+import com.google.android.gms.games.snapshot.*;
+import android.app.Activity;
+import com.google.android.gms.games.PlayGames;
+import android.util.Log;
+import com.google.android.gms.games.PlayGamesSdk;
+
+/** The Unity activity does not wait for a profile or a network response. */
+public final class GameApplication extends Application {
+    private static final String[] BADGES = {"CgkIlO-EjugEEAIQAQ", "CgkIlO-EjugEEAIQAw", "CgkIlO-EjugEEAIQAg", "CgkIlO-EjugEEAIQBA", "CgkIlO-EjugEEAIQBQ"};
+    private static final String[] BOARDS = {"CgkIlO-EjugEEAIQBg", "CgkIlO-EjugEEAIQBw", "CgkIlO-EjugEEAIQCA", "CgkIlO-EjugEEAIQCQ"};
+    private static final long[] sent = new long[BOARDS.length];
+    private static int unlocked;
+
+    // Called from Unity. Only explicit screen requests may start interactive sign-in.
+    public static void records(Activity a, int screen, int mask, long[] scores, String message) {
+        if (a == null || scores.length != BOARDS.length) return;
+        a.runOnUiThread(() -> {
+            try {
+                PlayGames.getGamesSignInClient(a).isAuthenticated().addOnCompleteListener(auth -> {
+                    if (a.isFinishing() || a.isDestroyed()) return;
+                    try {
+                        if (auth.isSuccessful() && auth.getResult().isAuthenticated()) {
+                            report(a, screen, mask, scores, message);
+                        } else if (screen != 0) {
+                            PlayGames.getGamesSignInClient(a).signIn().addOnCompleteListener(login -> {
+                                if (a.isFinishing() || a.isDestroyed()) return;
+                                if (login.isSuccessful() && login.getResult().isAuthenticated())
+                                    report(a, screen, mask, scores, message);
+                                else unavailable(a, screen, message);
+                            });
+                        }
+                    } catch (RuntimeException | LinkageError error) { unavailable(a, screen, message); }
+                });
+            } catch (RuntimeException | LinkageError error) { unavailable(a, screen, message); }
+        });
+    }
+
+    private static void unavailable(Activity a, int screen, String message) {
+        if (screen != 0 && !a.isDestroyed())
+            android.widget.Toast.makeText(a, message, android.widget.Toast.LENGTH_LONG).show();
+    }
+
+    private static void report(Activity a, int screen, int mask, long[] scores, String message) {
+        try {
+            // Play Games queues these idempotent operations. Reconcile from local bests on every launch.
+            for (int i = 0; i < BADGES.length; i++) {
+                int bit = 1 << i;
+                if ((mask & bit) != 0 && ((unlocked & bit) == 0 || screen != 0)) {
+                    PlayGames.getAchievementsClient(a).unlock(BADGES[i]);
+                    unlocked |= bit;
+                }
+            }
+            for (int i = 0; i < scores.length; i++) {
+                if (scores[i] > 0 && (scores[i] > sent[i] || screen != 0)) {
+                    PlayGames.getLeaderboardsClient(a).submitScore(BOARDS[i], scores[i]);
+                    sent[i] = Math.max(sent[i], scores[i]);
+                }
+            }
+            if (screen == 0) return;
+            com.google.android.gms.tasks.Task<android.content.Intent> intent = screen == 1
+                ? PlayGames.getAchievementsClient(a).getAchievementsIntent()
+                : PlayGames.getLeaderboardsClient(a).getAllLeaderboardsIntent();
+            intent.addOnCompleteListener(result -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                try {
+                    if (result.isSuccessful()) a.startActivityForResult(result.getResult(), 7300 + screen);
+                    else unavailable(a, screen, message);
+                } catch (RuntimeException error) { unavailable(a, screen, message); }
+            });
+        } catch (RuntimeException | LinkageError error) { unavailable(a, screen, message); }
+    }
+
+    // One transfer at a time. Unity polls only while the worker is active.
+    private static final Object gate = new Object();
+    private static boolean busy;
+    private static String request, reply;
+    private static int serial;
+    private static final int LIMIT = 1024 * 1024;
+
+    public static void startCloud(Activity a) {
+        synchronized (gate) {
+            if (busy || a == null) return;
+            busy = true;
+        }
+        new Thread(() -> {
+            try {
+                if (!await(PlayGames.getGamesSignInClient(a).isAuthenticated()).isAuthenticated()) return;
+                String id = await(PlayGames.getPlayersClient(a).getCurrentPlayerId());
+                if (id == null || id.isEmpty()) return;
+                android.content.SharedPreferences prefs = a.getSharedPreferences("cloud_binding", 0);
+                // A device save belongs to one player. Never export it to a switched profile.
+                if (!id.equals(prefs.getString("player", id))) return;
+                if (!prefs.contains("player") && !prefs.edit().putString("player", id).commit()) return;
+                transfer(a, id);
+            } catch (Exception | LinkageError error) {
+                Log.w("AsteriaPlay", "Cloud retry deferred: " + error.getClass().getSimpleName());
+            } finally {
+                synchronized (gate) { request = reply = null; busy = false; }
+            }
+        }, "PlaySavedGames").start();
+    }
+
+    public static String pollCloud() {
+        synchronized (gate) { return !busy ? "idle" : request == null ? "" : request; }
+    }
+
+    public static void answerCloud(int token, String data) {
+        synchronized (gate) {
+            if (token != serial || request == null) return;
+            reply = data;
+            request = null;
+            gate.notifyAll();
+        }
+    }
+
+    private static <T> T await(com.google.android.gms.tasks.Task<T> task) throws Exception {
+        return com.google.android.gms.tasks.Tasks.await(task, 25, java.util.concurrent.TimeUnit.SECONDS);
+    }
+
+    private static String readSave(Snapshot snapshot) throws Exception {
+        byte[] data = snapshot.getSnapshotContents().readFully();
+        if (data.length > LIMIT) throw new java.io.IOException("Save size");
+        return new String(data, java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    private static void transfer(Activity a, String player) throws Exception {
+        SnapshotsClient client = PlayGames.getSnapshotsClient(a);
+        SnapshotsClient.DataOrConflict<Snapshot> result = await(client.open(
+            "progress_v1", true, SnapshotsClient.RESOLUTION_POLICY_MANUAL));
+        for (int attempt = 0; ; attempt++) {
+            SnapshotsClient.SnapshotConflict conflict = result.isConflict() ? result.getConflict() : null;
+            Snapshot first = conflict == null ? result.getData() : conflict.getSnapshot();
+            Snapshot second = conflict == null ? null : conflict.getConflictingSnapshot();
+            try {
+                if (attempt >= 4) return;
+                String left = readSave(first);
+                String right = second == null ? "" : readSave(second);
+                if (!player.equals(await(PlayGames.getPlayersClient(a).getCurrentPlayerId()))) return;
+                String merged;
+                synchronized (gate) {
+                    reply = null;
+                    request = (++serial) + "\n" + left + "\n" + right;
+                    long end = android.os.SystemClock.elapsedRealtime() + 20000;
+                    while (reply == null) {
+                        long remaining = end - android.os.SystemClock.elapsedRealtime();
+                        if (remaining <= 0) return;
+                        gate.wait(remaining);
+                    }
+                    merged = reply;
+                }
+                if (merged.isEmpty() || (conflict == null && merged.equals(left))) return;
+                byte[] bytes = merged.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if (bytes.length > LIMIT || !player.equals(await(PlayGames.getPlayersClient(a).getCurrentPlayerId()))) return;
+                SnapshotMetadataChange change = new SnapshotMetadataChange.Builder()
+                    .setDescription("Game progress").build();
+                if (conflict == null) {
+                    if (first.getSnapshotContents().writeBytes(bytes)) await(client.commitAndClose(first, change));
+                    return;
+                }
+                SnapshotContents output = conflict.getResolutionSnapshotContents();
+                if (!output.writeBytes(bytes)) return;
+                result = await(client.resolveConflict(conflict.getConflictId(),
+                    first.getMetadata().getSnapshotId(), change, output));
+            } finally {
+                if (!first.getSnapshotContents().isClosed()) client.discardAndClose(first);
+                if (second != null && !second.getSnapshotContents().isClosed()) client.discardAndClose(second);
+            }
+        }
+    }
+
+    @Override public void onCreate() {
+        super.onCreate();
+        try {
+            PlayGamesSdk.initialize(this);
+        } catch (RuntimeException | LinkageError unavailable) {
+            Log.w("AsteriaPlay", "Play Games unavailable. Local gameplay remains available.");
+        }
+    }
+}

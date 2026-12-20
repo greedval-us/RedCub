@@ -84,11 +84,11 @@ namespace RedCub.Presentation
 
             var number = EndlessView.Label("Number", rect, "", theme.display,
                 new Rect(cellSize * .08f, cellSize * .10f, cellSize * .84f, cellSize * .79f),
-                cellSize * .53f, Color.white, TextAlignmentOptions.Center);
+                cellSize * .56f, Color.white, TextAlignmentOptions.Center);
             number.margin = Vector4.zero;
 
             var cue = EndlessView.Picture("Color cue", rect, null,
-                new Rect(cellSize * .68f, cellSize * .15f, cellSize * .18f, cellSize * .18f));
+                new Rect(cellSize * .665f, cellSize * .14f, cellSize * .205f, cellSize * .205f));
             return new Tile { Rect = rect, Face = face, Number = number, Cue = cue };
         }
 

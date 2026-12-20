@@ -52,13 +52,18 @@ namespace RedCub.Editor
             ProductionValidation.Validate();Prepare();
             bool oldBundle=EditorUserBuildSettings.buildAppBundle,oldDevelopment=EditorUserBuildSettings.development,oldDebug=EditorUserBuildSettings.allowDebugging,oldProfiler=EditorUserBuildSettings.connectProfiler;
             var oldBackend=PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android);var oldArchitectures=PlayerSettings.Android.targetArchitectures;var oldTarget=PlayerSettings.Android.targetSdkVersion;
+            var priorLevel = UnityEditor.Android.UserBuildSettings.DebugSymbols.level;
+            var priorFormat = UnityEditor.Android.UserBuildSettings.DebugSymbols.format;
             bool oldInternetPermission=PlayerSettings.Android.forceInternetPermission;
             string signing=PlayerSettings.Android.useCustomKeystore?"custom-key":"debug-signed";
             string path=OutputRoot+"/RedCub-"+flavor+"-"+signing+(bundle?".aab":".apk");Directory.CreateDirectory(OutputRoot);
             try
             {
-                PlayerSettings.Android.forceInternetPermission=BuildSceneHasAdProvider();
+                PlayerSettings.Android.forceInternetPermission=true; // Crashlytics uploads queued reports when online.
                 ActiveBuild=true;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.SymbolTable;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.format = Unity.Android.Types.DebugSymbolFormat.Zip;
+                if (bundle) UnityEditor.Android.UserBuildSettings.DebugSymbols.format |= Unity.Android.Types.DebugSymbolFormat.IncludeInBundle;
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
                 PlayerSettings.Android.targetSdkVersion=(AndroidSdkVersions)36;
                 EditorUserBuildSettings.buildAppBundle=bundle;EditorUserBuildSettings.development=development;EditorUserBuildSettings.allowDebugging=false;EditorUserBuildSettings.connectProfiler=false;
@@ -72,6 +77,8 @@ namespace RedCub.Editor
             finally
             {
                 ActiveBuild=false;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.level = priorLevel;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.format = priorFormat;
                 PlayerSettings.Android.forceInternetPermission=oldInternetPermission;
                 EditorUserBuildSettings.buildAppBundle=oldBundle;EditorUserBuildSettings.development=oldDevelopment;EditorUserBuildSettings.allowDebugging=oldDebug;EditorUserBuildSettings.connectProfiler=oldProfiler;
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,oldBackend);PlayerSettings.Android.targetArchitectures=oldArchitectures;PlayerSettings.Android.targetSdkVersion=oldTarget;
