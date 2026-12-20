@@ -27,6 +27,7 @@ namespace RedCub.Presentation
             var summary = Panel(content, new Rect(10, 67, width-20, 83), "Run statistics").rectTransform;
             float column = (width-44)/3;
             scoreLabel = Stat(summary, "star", "ui.score", 12, column);
+            scoreLabel.color = new Color32(0, 86, 159, 255);
             recordLabel = Stat(summary, "trophy", "ui.best", 12+column, column);
             float nextX = 12+2*column;
             Text(summary, T("ui.next_tiles"), new Rect(nextX, 10, column, 22), 14, true, TextAlignmentOptions.Center);
@@ -37,7 +38,7 @@ namespace RedCub.Presentation
             streakLabel = Text(content, "", new Rect(23, 151, width-61-meterWidth, 35), 16, true);
             for (int i=0;i<multiplierSteps.Length;i++)
                 multiplierSteps[i] = Picture("Multiplier "+(i+1), content, null,
-                    new Rect(width-24-meterWidth+i*18, 166, 14, 6));
+                    new Rect(width-24-meterWidth+i*18, 164, 14, 10));
 
             float top = 189;
             if (session.Mode==FreeModes.Orders || session.Mode==FreeModes.Spectrum)
@@ -59,7 +60,8 @@ namespace RedCub.Presentation
             var footer = RectNode("Move feedback", content, new Rect(16,height-footerHeight,width-32,footerHeight));
             const float hintWidth=108;
             feedbackLabel = Text(footer, "", new Rect(3, 4, width-49-hintWidth, 67), 15);
-            feedbackLabel.fontSizeMin = 11;
+            feedbackLabel.fontSizeMin = 12;
+            feedbackLabel.color = theme.Ink;
             Button(footer, "Hint", T("action.hint"), new Rect(width-32-hintWidth, 12, hintWidth, 50), SuggestMove);
             RefreshHud();
         }
@@ -126,7 +128,12 @@ namespace RedCub.Presentation
             streakLabel.text=session.Streak==0 ? T("ui.next_multiplier",new{multiplier=session.NextMultiplier})
                 : T("ui.series_next",new{streak=Number(session.Streak),multiplier=session.NextMultiplier});
             for(int i=0;i<multiplierSteps.Length;i++)
-                multiplierSteps[i].color=i<session.NextMultiplier ? new Color32(0,121,194,255) : new Color32(214,201,172,255);
+                {
+                bool filled = i < session.NextMultiplier;
+                var step = multiplierSteps[i];
+                step.color = filled ? new Color32(0, 103, 176, 255) : new Color32(193, 173, 136, 255);
+                step.rectTransform.localScale = new Vector3(1f, filled ? 1f : .4f, 1f);
+            }
             for(int i=0;i<previewTiles.Length;i++)SetToken(previewTiles[i],session.Queue[i]);
             refreshModeDetail?.Invoke(session);
             feedbackLabel.text=MoveFeedback();

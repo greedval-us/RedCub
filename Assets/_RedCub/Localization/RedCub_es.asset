@@ -1,0 +1,367 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: RedCub_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: b14120e84ff0efe43b490650071dcb24, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 7048760622012432487
+  m_TableData:
+  - m_Id: 383811111084051
+    m_Localized: "Elimina una pareja para puntuar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084052
+    m_Localized: "Pista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084053
+    m_Localized: "Desliza hacia {direction} para preparar la jugada."
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811111084054
+    m_Localized: "Desliza hacia {direction} para ganar {score} puntos"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811111084055
+    m_Localized: "No puedes mover las fichas en esa dirección."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084056
+    m_Localized: "la izquierda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084057
+    m_Localized: "la derecha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084058
+    m_Localized: "arriba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084059
+    m_Localized: "abajo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3748651008
+    m_Localized: "Combo {pairs} · ×{multiplier} · +{score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 24346096558090
+    m_Localized: "Sonido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084050
+    m_Localized: "Elimina dos parejas de cada color pedido. Completa ambos pedidos a la vez para ganar un bono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084049
+    m_Localized: "Al cruzar la línea, la ficha cambia de color. El ciclo se alterna en cada turno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084048
+    m_Localized: "También llegan bloques rojos. Dos golpes destruyen un bloque rojo e inician una reacción en cadena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084047
+    m_Localized: "Desliza para mover todo. Del mismo color, 1 + 2 desaparecen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084046
+    m_Localized: "2 + 2 crean un bloque rojo móvil. Solo se destruye en Cascada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084045
+    m_Localized: "Del mismo color, 1 + 2 desaparecen. Los combos y las rachas dan más puntos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084044
+    m_Localized: "Del mismo color, 1 + 1 = 2. Cada ficha se une una vez por turno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084043
+    m_Localized: "Pedido · +{score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811111084042
+    m_Localized: "No se pudo guardar. Libera espacio e inténtalo de nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084041
+    m_Localized: "Movimientos instantáneos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084040
+    m_Localized: "Efectos de sonido del juego"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084039
+    m_Localized: "Auto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084038
+    m_Localized: "Pedido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084037
+    m_Localized: "Tus récords en los cuatro modos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084036
+    m_Localized: "Elige cómo superar tu récord."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084035
+    m_Localized: "de color"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084034
+    m_Localized: "Puzzle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084033
+    m_Localized: "Se recuperó la última partida válida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811111084032
+    m_Localized: "Menos animaciones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889761
+    m_Localized: "Idioma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889760
+    m_Localized: "Los bloques rojos de 2 + 2 se mueven. Solo en Cascada llegan más y puedes destruirlos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889759
+    m_Localized: "Del mismo color, 1 + 2 desaparecen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889758
+    m_Localized: "Desliza para mover todos los bloques."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889757
+    m_Localized: "Destruidos: {count} · +{score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889756
+    m_Localized: "Dos pedidos · +{score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889755
+    m_Localized: "Siguiente turno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889754
+    m_Localized: "Ahora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889753
+    m_Localized: "Pedidos listos: {count}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889752
+    m_Localized: "{color}: {current}/{target}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889751
+    m_Localized: "Nuevo récord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889750
+    m_Localized: "{mode} · Récord {score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889749
+    m_Localized: "Partida guardada · {score}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889748
+    m_Localized: "Turnos: {count}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889747
+    m_Localized: "Mejor racha — {count}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889746
+    m_Localized: "Mejor jugada — {count}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889745
+    m_Localized: "Próxima pareja ×{multiplier}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811106889744
+    m_Localized: "Sin resultados"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889743
+    m_Localized: "Pausa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889742
+    m_Localized: "Volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889741
+    m_Localized: "Cancelar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889740
+    m_Localized: "Cómo jugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889739
+    m_Localized: "Récords"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889738
+    m_Localized: "Dos pedidos en una sola jugada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889737
+    m_Localized: "Pedidos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889736
+    m_Localized: "Anticipa los colores dos turnos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889735
+    m_Localized: "Espectro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889734
+    m_Localized: "Crea reacciones en cadena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889733
+    m_Localized: "Cascada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889732
+    m_Localized: "Deja espacio y encadena parejas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889731
+    m_Localized: "Flujo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889730
+    m_Localized: "Las reglas cambiaron. Inicia una nueva partida con las reglas actuales."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889729
+    m_Localized: "¿Nueva partida? Reemplazará la partida guardada en este modo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811106889728
+    m_Localized: "Sin movimientos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695434
+    m_Localized: "Racha {streak} · próxima ×{multiplier}"
+    m_Metadata:
+      m_Items:
+      - rid: 7048760622012432487
+  - m_Id: 383811102695433
+    m_Localized: "Próximas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695432
+    m_Localized: "Récord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695431
+    m_Localized: "Puntos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695430
+    m_Localized: "Reiniciar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695429
+    m_Localized: "Inicio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695428
+    m_Localized: "Ajustes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695427
+    m_Localized: "Modos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695426
+    m_Localized: "Jugar de nuevo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695425
+    m_Localized: "Continuar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811102695424
+    m_Localized: "Jugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383811006226432
+    m_Localized: "Otro récord más"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25828621955358720
+    m_Localized: "Política de privacidad"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7048760622012432487
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 383811111084053
+        - id: 383811111084054
+        - id: 3748651008
+        - id: 383811106889757
+        - id: 383811106889756
+        - id: 383811106889753
+        - id: 383811106889752
+        - id: 383811106889750
+        - id: 383811111084043
+        - id: 383811106889749
+        - id: 383811106889748
+        - id: 383811106889747
+        - id: 383811106889746
+        - id: 383811106889745
+        - id: 383811102695434
